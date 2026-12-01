@@ -10,7 +10,9 @@ import { hero } from "@/content/institutional";
 export function Hero() {
   const words = hero.headline.replace(/\.$/, "");
   return (
-    <section className="relative isolate flex h-svh min-h-[40rem] flex-col justify-end overflow-hidden bg-forest-deep text-calcite">
+    // No celular a hero passa da altura da tela: o título desce para a parte escura do degradê
+    // e sobra um respiro acima dele para o vídeo aparecer
+    <section className="relative isolate flex min-h-[40rem] flex-col max-md:min-h-[132svh] md:h-svh justify-end overflow-hidden bg-forest-deep text-calcite">
       <video
         className="absolute inset-0 -z-20 h-full w-full object-cover"
         autoPlay
@@ -29,6 +31,8 @@ export function Hero() {
         aria-hidden
         className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,oklch(0.215_0.04_173/0.55)_0%,oklch(0.215_0.04_173/0)_28%,oklch(0.215_0.04_173/0.35)_50%,oklch(0.215_0.04_173/0.92)_100%)]"
       />
+      {/* Celular: o degradê fecha antes, para o título cair já no escuro */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_28%,oklch(0.215_0.04_173/0.7)_46%,oklch(0.215_0.04_173/0.92)_62%)] md:hidden" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_0%_100%,oklch(0.215_0.04_173/0.6),transparent_60%)]" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,oklch(0.215_0.04_173/0.5)_0%,oklch(0.215_0.04_173/0.15)_55%,transparent_80%)]" />
 

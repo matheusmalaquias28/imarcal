@@ -3,6 +3,7 @@ import { Archivo } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { NoWidows } from "@/components/NoWidows";
+import { Preloader } from "@/components/Preloader";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { TitleReveal } from "@/components/TitleReveal";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
@@ -67,7 +68,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${archivo.variable} antialiased`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Pré-loader só na primeira visita da sessão e sem movimento reduzido */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('imarcal-loaded')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('is-loading')}catch(e){}})(document.documentElement)",
+          }}
+        />
+        {/* CSS crítico do pré-loader, em linha para valer antes do CSS da página carregar.
+            Enquanto ele está na tela, as entradas do hero ficam pausadas e a página não rola. */}
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              ".preloader{display:none}html.is-loading .preloader{display:grid}html.is-loading,html.is-loading body{overflow:hidden}html.is-loading .hero-in{animation-play-state:paused}",
+          }}
+        />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body className="min-h-svh bg-calcite text-ink">
@@ -77,6 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Pular para o conteúdo
         </a>
+        <Preloader />
         <SmoothScroll />
         <TitleReveal />
         <NoWidows />

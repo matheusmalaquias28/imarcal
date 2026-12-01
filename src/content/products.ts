@@ -55,7 +55,7 @@ export const products: Product[] = typo([
     image: "/images/agro-spreader.webp",
     imageAlt: "Vista aérea de máquina distribuindo corretivo em lavoura preparada para o plantio",
     packshots: [
-      { src: "/produtos/calcario-agricola.png", alt: "Saco de 50 kg de Calcário Agrícola IMARCAL", width: 1254, height: 1254 },
+      { src: "/produtos/calcario-agricola-saco.png", alt: "Saco de 50 kg de Calcário Agrícola IMARCAL", width: 747, height: 1202 },
     ],
   },
   {

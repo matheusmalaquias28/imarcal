@@ -4,6 +4,7 @@ import { ButtonLink } from "@/components/Button";
 import { CtaBand } from "@/components/CtaBand";
 import { Media } from "@/components/Media";
 import { SectionLabel } from "@/components/SectionLabel";
+import { Packshot } from "@/components/product/Packshot";
 import { Breadcrumb } from "@/components/product/shared";
 import { finalCta } from "@/content/institutional";
 import { portfolioIntro, productHref, products } from "@/content/products";
@@ -63,14 +64,35 @@ export default function ProdutosPage() {
                       aria-label={p.name}
                       tabIndex={-1}
                     >
-                      <Media
-                        src={p.image}
-                        alt={p.imageAlt}
-                        slot={`Foto: ${p.name}`}
-                        sizes="(min-width:1024px) 58vw, 100vw"
-                        className="aspect-[16/10] w-full"
-                        imgClassName="transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
-                      />
+                      <div className="relative">
+                        <Media
+                          src={p.image}
+                          alt={p.imageAlt}
+                          slot={`Foto: ${p.name}`}
+                          sizes="(min-width:1024px) 58vw, 100vw"
+                          className="aspect-[16/10] w-full"
+                          imgClassName="transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
+                        />
+                        {/* Embalagem real à esquerda; o segundo saco (quando há) fica atrás do primeiro */}
+                        {p.packshots?.[0] && (
+                          <div className="absolute bottom-[6%] left-[5%] flex h-[80%] items-end">
+                            <Packshot
+                              shot={p.packshots[0]}
+                              hover="group"
+                              sizes="(min-width:1024px) 16vw, 34vw"
+                              className="relative z-10 h-full"
+                            />
+                            {p.packshots[1] && (
+                              <Packshot
+                                shot={p.packshots[1]}
+                                hover="group"
+                                sizes="(min-width:1024px) 14vw, 30vw"
+                                className="-ml-[9%] h-[88%]"
+                              />
+                            )}
+                          </div>
+                        )}
+                      </div>
                     </Link>
                     <div className={`lg:col-span-5 ${flip ? "lg:order-1 lg:col-start-1 lg:pr-6" : "lg:pl-6"}`} data-reveal>
                       <p className="t-label text-orange">{p.index}</p>

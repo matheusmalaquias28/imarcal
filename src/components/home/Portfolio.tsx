@@ -31,7 +31,7 @@ function Tile({ p, size, delay = 0 }: { p: Product; size: "lg" | "md"; delay?: n
             shot={shot}
             hover="group"
             sizes={size === "lg" ? "(min-width:1024px) 22vw, 50vw" : "(min-width:1024px) 14vw, 40vw"}
-            className={`absolute bottom-[6%] ${size === "lg" ? "left-[8%] h-[70%] md:left-[2%] md:h-[82%]" : "left-[8%] h-[70%]"}`}
+            className={`absolute bottom-[6%] ${size === "lg" ? "left-[8%] h-[70%] md:left-[5%] md:h-[78%]" : "left-[8%] h-[70%]"}`}
           />
         )}
       </div>

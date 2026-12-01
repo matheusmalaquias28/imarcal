@@ -56,6 +56,12 @@ function isHydrated(node: Node) {
   return false;
 }
 
+/** Com o pré-loader na tela, o título espera ele sair para começar a faixa. */
+function afterPreloader(fn: () => void) {
+  if (!document.documentElement.classList.contains("is-loading")) return fn();
+  window.addEventListener("imarcal:loaded", fn, { once: true });
+}
+
 function finish(el: HTMLElement) {
   el.classList.remove("tr-active");
   el.classList.add("tr-done");
@@ -146,7 +152,7 @@ export function TitleReveal() {
           io.unobserve(entry.target);
           waiting.delete(entry.target as HTMLElement);
           const el = entry.target as HTMLElement;
-          document.fonts.ready.then(() => reveal(el));
+          document.fonts.ready.then(() => afterPreloader(() => reveal(el)));
         }
       },
       { rootMargin: "0px 0px -10% 0px" },

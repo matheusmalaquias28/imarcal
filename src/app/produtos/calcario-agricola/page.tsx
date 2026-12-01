@@ -49,7 +49,7 @@ export default function Page() {
                 shot={p.packshots[0]}
                 priority
                 sizes="(min-width:1024px) 34vw, 70vw"
-                className="hero-in absolute bottom-[4%] left-[2%] z-10 h-[70%] lg:-left-[19%] lg:h-[72%]"
+                className="hero-in absolute bottom-[4%] left-[5%] z-10 h-[67%] lg:-left-[4%] lg:h-[69%]"
               />
             )}
           </div>
