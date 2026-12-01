@@ -11,7 +11,7 @@ type Props = {
 };
 
 /** Chamada final das páginas. */
-export function CtaBand({ headline, text, primary, secondary, image = "/images/quarry-conveyor.webp", tone = "forest" }: Props) {
+export function CtaBand({ headline, text, primary, secondary, image = "/images/real-truck-loading.webp", tone = "forest" }: Props) {
   const dark = tone !== "calcite";
   const bg = tone === "forest" ? "bg-forest" : tone === "green" ? "bg-green" : "bg-calcite-2";
   return (
@@ -23,7 +23,7 @@ export function CtaBand({ headline, text, primary, secondary, image = "/images/q
         </>
       )}
       <div className="wrap grid gap-10 py-[clamp(6rem,12vw,11rem)] lg:grid-cols-12 lg:gap-y-14">
-        <h2 className="t-h1 max-w-[24ch] lg:col-span-12" data-reveal>
+        <h2 className="t-h1 max-w-[24ch] lg:col-span-12">
           {headline}
         </h2>
         <div className="grid gap-8 lg:col-span-12 lg:grid-cols-12 lg:items-end" data-reveal style={{ ["--reveal-delay" as string]: "120ms" }}>

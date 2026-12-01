@@ -7,6 +7,9 @@ import { typo } from "@/lib/typo";
 export const site = typo({
   name: "IMARCAL",
   legalName: "IMARCAL – Indústria de Mármores e Calcário",
+  /** Razão social e CNPJ conforme cadastro na Receita Federal. */
+  registeredName: "Imarcal Indústria de Mármores e Calcário Ltda",
+  cnpj: "08.916.852/0001-35",
   url: "https://imarcal.com.br",
   tagline: "Matéria-prima que movimenta diferentes indústrias.",
   description:
@@ -67,12 +70,11 @@ export const coverage = typo({
   text: "A IMARCAL atende clientes em todo o território nacional, levando soluções minerais para diferentes regiões e setores produtivos.",
 });
 
-/** [A CONFIRMAR] URLs oficiais das redes sociais da IMARCAL. */
+/** Perfis oficiais da IMARCAL. */
 export const socials = [
-  { name: "Instagram", href: "#", pending: true },
-  { name: "LinkedIn", href: "#", pending: true },
-  { name: "Facebook", href: "#", pending: true },
-  { name: "YouTube", href: "#", pending: true },
+  { name: "Instagram", href: "https://www.instagram.com/imarcal.oficial/" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/imarcal-es/" },
+  { name: "Facebook", href: "https://www.facebook.com/oficial.imarcal" },
 ] as const;
 
 export function whatsappLink(tel: string, message?: string) {

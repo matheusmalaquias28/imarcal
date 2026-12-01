@@ -4,8 +4,9 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { NoWidows } from "@/components/NoWidows";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { TitleReveal } from "@/components/TitleReveal";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
-import { address, contacts, site } from "@/content/site";
+import { address, contacts, site, socials } from "@/content/site";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: "IMARCAL",
-    images: ["/images/quarry-forest.webp"],
+    images: ["/images/real-unit-aerial.webp"],
   },
   icons: { icon: "/brand/imarcal-symbol-green.png", apple: "/brand/imarcal-symbol-green.png" },
 };
@@ -39,10 +40,13 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: site.legalName,
+  legalName: site.registeredName,
+  taxID: site.cnpj,
   alternateName: "IMARCAL",
   url: site.url,
   logo: `${site.url}/brand/imarcal-logo-green.png`,
   foundingDate: "2007",
+  sameAs: socials.map((s) => s.href),
   numberOfEmployees: 180,
   address: {
     "@type": "PostalAddress",
@@ -74,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Pular para o conteúdo
         </a>
         <SmoothScroll />
+        <TitleReveal />
         <NoWidows />
         <Header />
         <div id="conteudo">{children}</div>

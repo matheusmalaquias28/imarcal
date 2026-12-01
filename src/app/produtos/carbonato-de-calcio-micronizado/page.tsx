@@ -115,7 +115,7 @@ export default function Page() {
           <div className="grid grid-cols-2 gap-4 lg:col-span-6">
             <Media src="/images/plastics-pvc.webp" alt="Conexões plásticas de PVC" slot="Foto: polímeros" sizes="25vw" className="col-span-2 aspect-[16/9]" />
             <Media src="/images/paper.webp" alt="Pilha de papel em máquina industrial" slot="Foto: papel" sizes="25vw" className="aspect-square" />
-            <Media src="/images/cosmetics.webp" alt="Estojos de pó cosmético" slot="Foto: cosméticos" sizes="25vw" className="aspect-square" />
+            <Media src="/images/cosmetics-makeup.webp" alt="Maquiagens, pós compactos e bases sobre mesa clara" slot="Foto: cosméticos" sizes="25vw" className="aspect-square" />
           </div>
         </div>
       </section>

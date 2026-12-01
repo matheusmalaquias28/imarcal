@@ -47,12 +47,12 @@ export function Numbers() {
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <Media
-                src="/images/team-worker.webp"
-                alt="Colaboradora com capacete e uniforme na linha de produção"
+                src="/images/real-loading.webp"
+                alt="Colaboradores da IMARCAL com EPI carregando sacos de carbonato de cálcio"
                 slot="Foto da equipe IMARCAL"
                 sizes="(min-width:1024px) 32vw, 100vw"
                 className="aspect-[4/5] w-full"
-                imgClassName="object-[60%_50%]"
+                imgClassName="object-[52%_50%]"
               />
             </div>
           </div>

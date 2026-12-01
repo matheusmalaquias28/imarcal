@@ -34,7 +34,7 @@ export default function SobrePage() {
     <main data-top="dark">
       {/* Abertura */}
       <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-forest-deep text-calcite">
-        <Image src="/images/quarry-forest.webp" alt="Vista aérea de jazida de calcário cercada por mata" fill priority sizes="100vw" className="-z-20 object-cover" />
+        <Image src="/images/real-unit-aerial.webp" alt="Vista aérea da unidade IMARCAL em Vargem Alta, cercada por montanhas e mata" fill priority sizes="100vw" className="-z-20 object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,oklch(0.215_0.04_173/0.7),oklch(0.215_0.04_173/0.3)_40%,oklch(0.215_0.04_173/0.94))]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(95%_75%_at_0%_100%,oklch(0.215_0.04_173/0.78),transparent_72%)]" />
         <div className="wrap pb-14 pt-[calc(var(--header-h)+2rem)]">
@@ -127,8 +127,8 @@ export default function SobrePage() {
           <div className="mt-14 grid gap-4 md:grid-cols-12">
             <Media src="/images/quarry-terraces.webp" alt="Bancadas de extração em jazida de calcário" slot="Foto: jazida própria" sizes="(min-width:768px) 58vw, 100vw" className="aspect-[16/10] md:col-span-7" />
             <div className="grid gap-4 md:col-span-5">
-              <Media src="/images/quarry-conveyor.webp" alt="Beneficiamento com correias transportadoras" slot="Foto: beneficiamento" sizes="(min-width:768px) 40vw, 100vw" className="aspect-[16/9]" />
-              <Media src="/images/plant-dust.webp" alt="Equipamentos de processamento mineral" slot="Foto: unidade industrial" sizes="(min-width:768px) 40vw, 100vw" className="aspect-[16/9]" />
+              <Media src="/images/real-plant.webp" alt="Colaborador no pátio de beneficiamento da IMARCAL, com correias transportadoras" slot="Foto: beneficiamento" sizes="(min-width:768px) 40vw, 100vw" className="aspect-[16/9]" />
+              <Media src="/images/real-truck-loading.webp" alt="Caminhão sendo carregado no galpão da unidade industrial IMARCAL" slot="Foto: unidade industrial" sizes="(min-width:768px) 40vw, 100vw" className="aspect-[16/9]" />
             </div>
           </div>
           <ul className="mt-12 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -156,7 +156,7 @@ export default function SobrePage() {
             <GranuloCurve className="mt-12" />
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <Media src="/images/control-panel.webp" alt="Profissional operando painel de controle industrial" slot="Foto: laboratório / controle" sizes="(min-width:1024px) 40vw, 100vw" className="aspect-[4/5] w-full" imgClassName="object-[35%_50%]" />
+            <Media src="/images/real-lab.webp" alt="Analista do laboratório da IMARCAL realizando titulação" slot="Foto: laboratório / controle" sizes="(min-width:1024px) 40vw, 100vw" className="aspect-[4/5] w-full" imgClassName="object-[60%_50%]" />
             <IsoBadge className="relative z-10 -mt-16 ml-6 sm:ml-12" />
           </div>
         </div>

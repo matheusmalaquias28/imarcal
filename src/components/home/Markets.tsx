@@ -3,9 +3,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, Plus } from "@/components/Icons";
+import { ArrowUpRight, Plus, marketIcons } from "@/components/Icons";
 import type { Market } from "@/content/markets";
 import { productHref } from "@/content/products";
+
+/** Ícone do mercado em bloco quadrado com borda fina. */
+function MarketIcon({ id, open }: { id: string; open: boolean }) {
+  const Icon = marketIcons[id];
+  if (!Icon) return null;
+  return (
+    <span
+      className={`grid size-11 shrink-0 place-items-center border transition-colors duration-300 sm:size-14 ${
+        open ? "border-green/40 bg-calcite-2 text-green" : "border-green/15 text-ink group-hover:text-green"
+      }`}
+    >
+      <Icon className="size-6 sm:size-7" />
+    </span>
+  );
+}
 
 /** Lista de mercados com imagem fixa que acompanha o item ativo. */
 export function MarketsExplorer({ markets }: { markets: Market[] }) {
@@ -23,9 +38,11 @@ export function MarketsExplorer({ markets }: { markets: Market[] }) {
                 onClick={() => setActive(i)}
                 aria-expanded={open}
                 aria-controls={`mercado-${m.id}`}
-                className="group flex w-full items-center gap-5 py-5 text-left sm:py-6"
+                className="group flex w-full items-center gap-4 py-4 text-left sm:gap-5 sm:py-6"
               >
-                <span className={`t-label w-7 shrink-0 transition-colors ${open ? "text-orange" : "text-ink-soft"}`}>{m.index}</span>
+                {/* No celular o ícone substitui o número */}
+                <span className={`t-label hidden w-7 shrink-0 transition-colors sm:inline ${open ? "text-orange" : "text-ink-soft"}`}>{m.index}</span>
+                <MarketIcon id={m.id} open={open} />
                 <span
                   className={`t-h3 flex-1 transition-colors duration-300 ${open ? "text-green" : "text-ink group-hover:text-green"}`}
                 >
@@ -44,7 +61,7 @@ export function MarketsExplorer({ markets }: { markets: Market[] }) {
                 }`}
               >
                 <div className="overflow-hidden">
-                  <div className="pb-7 pl-12">
+                  <div className="pb-7 sm:pl-[7.75rem]">
                     {/* Imagem no celular */}
                     <div className="relative mb-6 aspect-[16/10] overflow-hidden lg:hidden">
                       <Image src={m.image} alt={m.imageAlt} fill sizes="100vw" className="object-cover" style={{ objectPosition: m.imagePos }} />

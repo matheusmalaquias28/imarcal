@@ -32,12 +32,12 @@ export function Quality() {
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="relative lg:col-span-6">
           <Media
-            src="/images/lab-technician.webp"
-            alt="Técnico de laboratório registrando análise junto a equipamento"
+            src="/images/real-lab.webp"
+            alt="Analista do laboratório da IMARCAL realizando titulação"
             slot="Foto do laboratório IMARCAL"
             sizes="(min-width:1024px) 50vw, 100vw"
             className="aspect-[4/5] w-full lg:aspect-[5/6]"
-            imgClassName="object-[70%_50%]"
+            imgClassName="object-[60%_50%]"
           />
           <IsoBadge className="relative -mt-24 ml-auto w-[min(26rem,88%)] lg:absolute lg:-right-10 lg:bottom-12 lg:mt-0" />
         </div>

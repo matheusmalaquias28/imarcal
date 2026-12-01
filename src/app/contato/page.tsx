@@ -103,7 +103,7 @@ export default function ContatoPage() {
             </div>
           </div>
           <aside className="space-y-10 lg:col-span-4 lg:col-start-9">
-            <Media src="/images/quarry-terraces.webp" alt="Bancadas de extração de calcário" slot="Foto: fachada / unidade IMARCAL" sizes="(min-width:1024px) 30vw, 100vw" className="aspect-[4/3] w-full" />
+            <Media src="/images/real-team.webp" alt="Equipe da IMARCAL com EPI diante dos estoques de sacos de 50 kg" slot="Foto: fachada / unidade IMARCAL" sizes="(min-width:1024px) 30vw, 100vw" className="aspect-[4/3] w-full" />
             <div>
               <p className="t-label flex items-center gap-2 text-green">
                 <Pin className="size-4" /> Endereço

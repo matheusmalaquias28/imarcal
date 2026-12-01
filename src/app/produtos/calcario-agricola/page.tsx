@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Media } from "@/components/Media";
+import { Packshot } from "@/components/product/Packshot";
 import { SectionLabel } from "@/components/SectionLabel";
 import { Breadcrumb, OtherProducts, ProductContact, productTrail } from "@/components/product/shared";
 import { productBySlug } from "@/content/products";
@@ -42,6 +43,15 @@ export default function Page() {
               className="aspect-[4/3] w-full lg:aspect-auto lg:h-[min(56rem,calc(100svh-var(--header-h)))]"
               reveal={false}
             />
+            {/* Saco do produto avançando sobre a borda da foto */}
+            {p.packshots?.[0] && (
+              <Packshot
+                shot={p.packshots[0]}
+                priority
+                sizes="(min-width:1024px) 34vw, 70vw"
+                className="hero-in absolute bottom-[4%] left-[2%] z-10 h-[70%] lg:-left-[19%] lg:h-[72%]"
+              />
+            )}
           </div>
         </div>
       </section>

@@ -44,8 +44,8 @@ export const markets: Market[] = typo([
     text: "Produtos minerais destinados à composição de rações e suplementos, fornecendo cálcio e magnésio para a alimentação animal.",
     productsLabel: "Produto",
     products: [{ name: "IM-Nutrical", slug: "im-nutrical" }],
-    image: "/images/animal-cattle.webp",
-    imageAlt: "Rebanho bovino em pastagem de montanha",
+    image: "/images/animal-cattle-pasture.webp",
+    imageAlt: "Vacas em pastagem verde com montanhas ao fundo",
   },
   {
     id: "construcao-civil",
@@ -71,8 +71,8 @@ export const markets: Market[] = typo([
       { name: "Carbonato de Cálcio Natural Processado", slug: "carbonato-de-calcio-processado" },
       { name: "Carbonato de Cálcio Natural Micronizado", slug: "carbonato-de-calcio-micronizado" },
     ],
-    image: "/images/paint-roller.webp",
-    imageAlt: "Pintor aplicando tinta branca com rolo em parede",
+    image: "/images/paint-cans.webp",
+    imageAlt: "Latas de tinta abertas em cores variadas",
   },
   {
     id: "plasticos-e-polimeros",
@@ -101,7 +101,7 @@ export const markets: Market[] = typo([
     text: "Carbonato de cálcio micronizado para aplicações em formulações que utilizam matérias-primas minerais.",
     productsLabel: "Produto",
     products: [{ name: "Carbonato de Cálcio Natural Micronizado", slug: "carbonato-de-calcio-micronizado" }],
-    image: "/images/cosmetics.webp",
-    imageAlt: "Estojos de pó cosmético sobre superfície de mármore",
+    image: "/images/cosmetics-makeup.webp",
+    imageAlt: "Maquiagens, pós compactos e bases sobre mesa clara",
   },
 ]);

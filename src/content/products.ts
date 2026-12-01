@@ -25,7 +25,11 @@ export type Product = {
   cta: string;
   image: string;
   imageAlt: string;
+  /** Fotos reais da embalagem (PNG com fundo transparente em /public/produtos) */
+  packshots?: Packshot[];
 };
+
+export type Packshot = { src: string; alt: string; width: number; height: number };
 
 export const products: Product[] = typo([
   {
@@ -50,6 +54,9 @@ export const products: Product[] = typo([
     cta: "Solicite informações sobre o Calcário Agrícola.",
     image: "/images/agro-spreader.webp",
     imageAlt: "Vista aérea de máquina distribuindo corretivo em lavoura preparada para o plantio",
+    packshots: [
+      { src: "/produtos/calcario-agricola.png", alt: "Saco de 50 kg de Calcário Agrícola IMARCAL", width: 1254, height: 1254 },
+    ],
   },
   {
     slug: "im-fill",
@@ -79,6 +86,9 @@ export const products: Product[] = typo([
     cta: "Conheça o IM-Fill.",
     image: "/images/agro-split.webp",
     imageAlt: "Vista aérea de lavoura dividida entre solo preparado e cultura verde em desenvolvimento",
+    packshots: [
+      { src: "/produtos/im-fill.png", alt: "Saco de 50 kg do corretivo de solo IM-Fill IMARCAL", width: 888, height: 1372 },
+    ],
   },
   {
     slug: "im-nutrical",
@@ -99,8 +109,8 @@ export const products: Product[] = typo([
       "Absorção eficiente pelo organismo animal.",
     ],
     cta: "Conheça o IM-Nutrical.",
-    image: "/images/animal-cattle.webp",
-    imageAlt: "Gado bovino em pastagem com serra ao fundo",
+    image: "/images/animal-cattle-pasture.webp",
+    imageAlt: "Vacas em pastagem verde com montanhas ao fundo",
   },
   {
     slug: "carbonato-de-calcio-peneirado",
@@ -129,8 +139,12 @@ export const products: Product[] = typo([
       "Controle das características do produto final.",
     ],
     cta: "Solicite a ficha técnica.",
-    image: "/images/gravel-white.webp",
-    imageAlt: "Grãos brancos de carbonato de cálcio peneirado vistos de perto",
+    image: "/images/real-grains-hand.webp",
+    imageAlt: "Grãos brancos de Carbonato de Cálcio Peneirado IMARCAL escorrendo pela mão",
+    packshots: [
+      { src: "/produtos/carbonato-peneirado.png", alt: "Saco de 50 kg de Carbonato de Cálcio Natural IMARCAL", width: 986, height: 1594 },
+      { src: "/produtos/aditivo-mineral-im40.png", alt: "Saco de 50 kg de Aditivo Mineral IM40 IMARCAL", width: 989, height: 1591 },
+    ],
   },
   {
     slug: "carbonato-de-calcio-processado",
@@ -154,6 +168,9 @@ export const products: Product[] = typo([
     cta: "Solicite a ficha técnica.",
     image: "/images/powder-dunes.webp",
     imageAlt: "Superfície de pó mineral branco e fino formando ondulações",
+    packshots: [
+      { src: "/produtos/aditivo-mineral-im325.png", alt: "Saco de 50 kg de Aditivo Mineral IM325 IMARCAL", width: 988, height: 1592 },
+    ],
   },
   {
     slug: "carbonato-de-calcio-micronizado",
@@ -200,7 +217,7 @@ export const productHref = (slug: ProductSlug) => `/produtos/${slug}`;
 
 /** Dados específicos por página */
 export const nutricalAnimals = typo([
-  { name: "Bovinos.", image: "/images/animal-cattle.webp", alt: "Gado bovino em pastagem" },
+  { name: "Bovinos.", image: "/images/animal-cattle-pasture.webp", alt: "Gado bovino em pastagem" },
   { name: "Suínos.", image: "/images/animal-pigs.webp", alt: "Suínos em granja" },
   { name: "Aves.", image: "/images/animal-poultry.webp", alt: "Aves em granja de corte" },
 ]);

@@ -17,8 +17,8 @@ function Copy({ compact = false }: { compact?: boolean }) {
       <SectionLabel index="04" tone="dark">
         {structure.label}
       </SectionLabel>
-      <h2 className={`mt-7 text-calcite ${compact ? "t-h2 !text-[clamp(1.68rem,2.64vw,2.8rem)]" : "t-h2"}`}>{structure.headline}</h2>
-      <div className={`mt-6 space-y-4 text-mint/80 ${compact ? "t-small max-w-[48ch]" : "t-body"}`}>
+      <h2 className={`t-h2 text-calcite ${compact ? "mt-6" : "mt-7"}`}>{structure.headline}</h2>
+      <div className={`space-y-4 text-mint/80 ${compact ? "t-small mt-5 max-w-[52ch]" : "t-body mt-6"}`}>
         {structure.text.map((t) => (
           <p key={t}>{t}</p>
         ))}
@@ -31,7 +31,7 @@ function Copy({ compact = false }: { compact?: boolean }) {
           </li>
         ))}
       </ul>
-      <ButtonLink href="/sobre#estrutura" variant="light" className="mt-8">
+      <ButtonLink href="/sobre#estrutura" variant="light" className={compact ? "mt-6" : "mt-8"}>
         {structure.button}
       </ButtonLink>
     </div>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/Button";
 import { ArrowUpRight, WhatsApp } from "@/components/Icons";
+import { Packshot } from "@/components/product/Packshot";
 import { contacts, whatsappLink } from "@/content/site";
 import { productHref, products, type Product } from "@/content/products";
 
@@ -99,14 +100,24 @@ export function OtherProducts({ current }: { current: Product }) {
           {others.map((p) => (
             <li key={p.slug} className="border-b border-green/15 sm:[&:nth-child(odd)]:border-r lg:border-r lg:[&:nth-child(5)]:border-r-0">
               <Link href={productHref(p.slug)} className="group flex h-full flex-col gap-6 p-5 transition-colors hover:bg-calcite-2">
-                <div className="relative aspect-[4/3] overflow-hidden bg-calcite-2">
-                  <Image
-                    src={p.image}
-                    alt=""
-                    fill
-                    sizes="(min-width:1024px) 18vw, 50vw"
-                    className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-105"
-                  />
+                <div className="relative aspect-[4/3]">
+                  <div className="absolute inset-0 overflow-hidden bg-calcite-2">
+                    <Image
+                      src={p.image}
+                      alt=""
+                      fill
+                      sizes="(min-width:1024px) 18vw, 50vw"
+                      className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-105"
+                    />
+                  </div>
+                  {p.packshots?.[0] && (
+                    <Packshot
+                      shot={p.packshots[0]}
+                      hover="group"
+                      sizes="(min-width:1024px) 8vw, 25vw"
+                      className="absolute bottom-[7%] left-[7%] h-[78%]"
+                    />
+                  )}
                 </div>
                 <div className="mt-auto flex items-end justify-between gap-3">
                   <div>

@@ -60,7 +60,7 @@ export default function SolucoesPage() {
     <main data-top="dark">
       {/* Abertura */}
       <section className="relative isolate flex min-h-[88svh] flex-col justify-end overflow-hidden bg-forest-deep text-calcite">
-        <Image src="/images/quarry-conveyor.webp" alt="Operação de beneficiamento mineral com correias transportadoras, vista aérea" fill priority sizes="100vw" className="-z-20 object-cover" />
+        <Image src="/images/real-plant.webp" alt="Colaborador no pátio de beneficiamento da IMARCAL, com correias transportadoras" fill priority sizes="100vw" className="-z-20 object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,oklch(0.215_0.04_173/0.7),oklch(0.215_0.04_173/0.35)_40%,oklch(0.215_0.04_173/0.95))]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(95%_75%_at_0%_100%,oklch(0.215_0.04_173/0.78),transparent_72%)]" />
         <div className="wrap pb-12 pt-[calc(var(--header-h)+2rem)]">
@@ -176,7 +176,7 @@ export default function SolucoesPage() {
         text={finalCta.text}
         primary={{ label: finalCta.primary, href: "/contato#formulario" }}
         secondary={{ label: finalCta.secondary, href: "/contato" }}
-        image="/images/plant-dust.webp"
+        image="/images/real-loading.webp"
       />
     </main>
   );

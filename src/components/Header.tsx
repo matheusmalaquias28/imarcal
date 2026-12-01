@@ -180,8 +180,8 @@ export function Header() {
             </ul>
             <Link href="/sobre" onClick={close} className="group relative col-span-4 block aspect-[16/10] overflow-hidden">
               <Image
-                src="/images/quarry-forest.webp"
-                alt="Vista aérea de jazida de calcário cercada por mata"
+                src="/images/real-unit-aerial.webp"
+                alt="Vista aérea da unidade IMARCAL em Vargem Alta, cercada por montanhas e mata"
                 fill
                 sizes="30vw"
                 className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-105"

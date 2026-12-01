@@ -135,17 +135,93 @@ export function Facebook(props: P) {
   );
 }
 
-export function YouTube(props: P) {
+/* Ícones dos mercados atendidos: traço fino, pontas arredondadas. */
+function LineIcon({ children, ...props }: P) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
-      <path d="M21.6 7.2a2.5 2.5 0 0 0-1.77-1.77C18.27 5 12 5 12 5s-6.27 0-7.83.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.77 1.77C5.73 19 12 19 12 19s6.27 0 7.83-.43a2.5 2.5 0 0 0 1.77-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      {...props}
+    >
+      {children}
     </svg>
   );
 }
+
+export const marketIcons: Record<string, (props: P) => React.JSX.Element> = {
+  // Broto
+  agronegocio: (p) => (
+    <LineIcon {...p}>
+      <path d="M12 20v-8" />
+      <path d="M12 12c0-4 2.8-7 7-7 0 4.2-3 7-7 7Z" />
+      <path d="M12 14.5C12 11.3 9.7 9 6 9c0 3.4 2.4 5.5 6 5.5Z" />
+      <path d="M7 20h10" />
+    </LineIcon>
+  ),
+  // Cabeça de bovino
+  "nutricao-animal": (p) => (
+    <LineIcon {...p}>
+      <path d="M8 9h8v6.5a4 4 0 0 1-8 0Z" />
+      <path d="M8 10.5c-1.8 0-3.2-.6-4-1.8 1.2-.6 2.8-.6 4 .3" />
+      <path d="M16 10.5c1.8 0 3.2-.6 4-1.8-1.2-.6-2.8-.6-4 .3" />
+      <path d="M9.5 9C8.4 7.9 8 6.4 8.5 4.5" />
+      <path d="M14.5 9c1.1-1.1 1.5-2.6 1-4.5" />
+      <path d="M10.6 17.2h.01M13.4 17.2h.01" strokeWidth={2} />
+    </LineIcon>
+  ),
+  // Parede de tijolos
+  "construcao-civil": (p) => (
+    <LineIcon {...p}>
+      <rect x="3" y="5" width="18" height="14" rx="1" />
+      <path d="M3 9.7h18M3 14.3h18" />
+      <path d="M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19" />
+    </LineIcon>
+  ),
+  // Rolo de pintura
+  "tintas-e-revestimentos": (p) => (
+    <LineIcon {...p}>
+      <rect x="3.5" y="3.5" width="13" height="5" rx="1.5" />
+      <path d="M16.5 6h2.5a1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1h-7V14" />
+      <rect x="10.5" y="14" width="3" height="6.5" rx="1" />
+    </LineIcon>
+  ),
+  // Cadeia polimérica
+  "plasticos-e-polimeros": (p) => (
+    <LineIcon {...p}>
+      <path d="m3.5 15 4.25-6 4.25 6 4.25-6 4.25 6" />
+      <circle cx="3.5" cy="15" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="7.75" cy="9" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="16.25" cy="9" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="20.5" cy="15" r="1.4" fill="currentColor" stroke="none" />
+    </LineIcon>
+  ),
+  // Folha de papel
+  "papel-e-borrachas": (p) => (
+    <LineIcon {...p}>
+      <path d="M6 3h8l4 4v14H6Z" />
+      <path d="M14 3v4h4" />
+      <path d="M9 12h6M9 16h6" />
+    </LineIcon>
+  ),
+  // Frasco com válvula pump
+  cosmeticos: (p) => (
+    <LineIcon {...p}>
+      <rect x="6.5" y="10" width="11" height="11" rx="2" />
+      <path d="M10 10V7.5h4V10" />
+      <path d="M12 7.5V4H8.5" />
+      <path d="M9.5 15.5h5" />
+    </LineIcon>
+  ),
+};
 
 export const socialIcons = {
   Instagram,
   LinkedIn,
   Facebook,
-  YouTube,
 } as const;

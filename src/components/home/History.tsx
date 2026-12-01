@@ -39,8 +39,8 @@ export function History() {
 
         <div className="relative mt-[clamp(3rem,6vw,5rem)]">
           <Media
-            src="/images/quarry-forest.webp"
-            alt="Vista aérea de jazida de calcário cercada por mata atlântica"
+            src="/images/real-unit-aerial.webp"
+            alt="Vista aérea da unidade IMARCAL em Vargem Alta, cercada por montanhas e mata atlântica"
             slot="Foto aérea da unidade IMARCAL em Vargem Alta"
             sizes="100vw"
             className="aspect-[4/3] w-full sm:aspect-[21/9]"

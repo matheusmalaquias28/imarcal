@@ -32,7 +32,7 @@ One family chosen for voice: **Archivo** (variable `wght` + `wdth`). Expanded cu
 
 ## Layout
 
-12-column grid, max width 1520px, gutters `clamp(1.25rem, 4vw, 3.5rem)`. Section rhythm varies: hero sections 100svh, standard sections `clamp(6rem, 12vw, 11rem)` vertical padding, tight groupings inside. Thin hairlines (`green` at 14–18%) structure lists and indices. Asymmetric splits (7/5, 5/7, 4/8) instead of centered stacks.
+12-column grid, max width 1920px, gutters `clamp(1.25rem, 4vw, 3.5rem)`. Section rhythm varies: hero sections 100svh, standard sections `clamp(6rem, 12vw, 11rem)` vertical padding, tight groupings inside. Thin hairlines (`green` at 14–18%) structure lists and indices. Asymmetric splits (7/5, 5/7, 4/8) instead of centered stacks.
 
 ## Components
 

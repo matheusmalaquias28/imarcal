@@ -29,14 +29,6 @@ function IsoSeal() {
   );
 }
 
-function SealSlot({ label }: { label: string }) {
-  return (
-    <div className="grid min-h-[5.5rem] min-w-40 place-items-center border border-dashed border-mint/25 px-5 text-center">
-      <span className="t-label text-mint/45">{label}</span>
-    </div>
-  );
-}
-
 export function Footer() {
   const groups = [contacts.industria, contacts.agro];
   return (
@@ -201,7 +193,9 @@ export function Footer() {
                     <li key={s.name}>
                       <a
                         href={s.href}
-                        aria-label={s.name}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${s.name} da IMARCAL (abre em nova aba)`}
                         className="grid size-11 place-items-center rounded-[3px] border border-mint/20 text-mint transition-colors hover:border-calcite hover:bg-calcite hover:text-forest-deep"
                       >
                         <Icon className="size-[1.1rem]" />
@@ -217,15 +211,12 @@ export function Footer() {
         {/* Selos */}
         <div className="flex flex-wrap items-stretch gap-4 border-t border-mint/15 py-10">
           <IsoSeal />
-          <SealSlot label="Selo / certificação" />
-          <SealSlot label="Selo / certificação" />
-          <SealSlot label="Associação setorial" />
         </div>
 
         {/* Base */}
         <div className="flex flex-col gap-4 border-t border-mint/15 py-8 text-[0.82rem] text-mint/60 md:flex-row md:items-center md:justify-between">
           <p translate="no">
-            © {YEAR} {site.legalName}. CNPJ [A CONFIRMAR].
+            © {YEAR} {site.registeredName}. CNPJ {site.cnpj}.
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Media } from "@/components/Media";
 import { SectionLabel } from "@/components/SectionLabel";
+import { Packshot } from "@/components/product/Packshot";
 import { Breadcrumb, OtherProducts, ProductContact, productTrail } from "@/components/product/shared";
 import { productBySlug } from "@/content/products";
 
@@ -29,9 +30,20 @@ export default function Page() {
                 IM-Fill
               </h1>
             </div>
-            <p className="t-h3 hero-in max-w-[22ch] lg:col-span-5 lg:justify-self-end" style={{ ["--d" as string]: "250ms" }}>
-              {p.headline}
-            </p>
+            <div className="flex items-end gap-6 lg:col-span-5 lg:flex-col lg:items-start lg:justify-self-end lg:gap-10">
+              {/* Saco do produto sobre a foto da lavoura */}
+              {p.packshots?.[0] && (
+                <Packshot
+                  shot={p.packshots[0]}
+                  priority
+                  sizes="(min-width:1024px) 20vw, 30vw"
+                  className="hero-in order-2 h-[clamp(9rem,26svh,15rem)] shrink-0 lg:order-none lg:h-[clamp(16rem,38svh,26rem)]"
+                />
+              )}
+              <p className="t-h3 hero-in min-w-0 max-w-[22ch] flex-1 lg:flex-none" style={{ ["--d" as string]: "250ms" }}>
+                {p.headline}
+              </p>
+            </div>
           </div>
         </div>
       </section>

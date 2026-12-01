@@ -3,10 +3,12 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/Button";
 import { ArrowUpRight } from "@/components/Icons";
 import { Media } from "@/components/Media";
+import { Packshot } from "@/components/product/Packshot";
 import { SectionLabel } from "@/components/SectionLabel";
 import { portfolioIntro, productHref, products, type Product } from "@/content/products";
 
 function Tile({ p, size, delay = 0 }: { p: Product; size: "lg" | "md"; delay?: number }) {
+  const shot = p.packshots?.[0];
   return (
     <Link
       href={productHref(p.slug)}
@@ -14,15 +16,25 @@ function Tile({ p, size, delay = 0 }: { p: Product; size: "lg" | "md"; delay?: n
       data-reveal
       style={{ ["--reveal-delay" as string]: `${delay}ms` }}
     >
-      <Media
-        src={p.image}
-        alt={p.imageAlt}
-        slot={`Foto: ${p.name}`}
-        sizes={size === "lg" ? "(min-width:1024px) 50vw, 100vw" : "(min-width:1024px) 25vw, 100vw"}
-        className={`w-full ${size === "lg" ? "aspect-[16/11]" : "aspect-[4/5]"}`}
-        imgClassName="transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
-        reveal={false}
-      />
+      <div className="relative">
+        <Media
+          src={p.image}
+          alt={p.imageAlt}
+          slot={`Foto: ${p.name}`}
+          sizes={size === "lg" ? "(min-width:1024px) 50vw, 100vw" : "(min-width:1024px) 25vw, 100vw"}
+          className={`w-full ${size === "lg" ? "aspect-[4/5] md:aspect-[16/11]" : "aspect-[4/5]"}`}
+          imgClassName="transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
+          reveal={false}
+        />
+        {shot && (
+          <Packshot
+            shot={shot}
+            hover="group"
+            sizes={size === "lg" ? "(min-width:1024px) 22vw, 50vw" : "(min-width:1024px) 14vw, 40vw"}
+            className={`absolute bottom-[6%] ${size === "lg" ? "left-[8%] h-[70%] md:left-[2%] md:h-[82%]" : "left-[8%] h-[70%]"}`}
+          />
+        )}
+      </div>
       <div className="flex flex-1 flex-col border-b border-green/15 pb-6 pt-5">
         <div className="flex items-start justify-between gap-4">
           <span className="t-label pt-1 text-orange">{p.index}</span>
@@ -86,7 +98,7 @@ export function Portfolio() {
             ))}
             <Link
               href={productHref(micro.slug)}
-              className="group relative isolate flex min-h-[28rem] flex-col justify-between overflow-hidden bg-forest p-5 text-calcite sm:p-7 md:col-span-2 lg:col-span-6 lg:p-9"
+              className="group relative isolate flex aspect-[4/5] flex-col md:aspect-auto md:min-h-[28rem] justify-between overflow-hidden bg-forest p-5 text-calcite sm:p-7 md:col-span-2 lg:col-span-6 lg:p-9"
               data-reveal
               style={{ ["--reveal-delay" as string]: "200ms" }}
             >

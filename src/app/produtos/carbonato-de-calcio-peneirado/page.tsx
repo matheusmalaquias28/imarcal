@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Media } from "@/components/Media";
+import { Packshot } from "@/components/product/Packshot";
 import { SectionLabel } from "@/components/SectionLabel";
 import { MeshSelector } from "@/components/product/MeshSelector";
 import { Breadcrumb, Bullet, OtherProducts, ProductContact, productTrail } from "@/components/product/shared";
@@ -31,7 +32,7 @@ export default function Page() {
               </p>
             </div>
           </div>
-          <div className="lg:col-span-5">
+          <div className="relative lg:col-span-5">
             <Media
               src="/images/wall-texture.webp"
               alt="Parede com textura rústica branca"
@@ -41,6 +42,25 @@ export default function Page() {
               className="aspect-square w-full"
               reveal={false}
             />
+            {/* As duas embalagens da linha peneirada: IM40 atrás, Carbonato Natural à frente */}
+            {p.packshots && (
+              <div className="absolute inset-x-0 bottom-[7%] flex h-[80%] items-end justify-center">
+                {p.packshots[1] && (
+                  <Packshot
+                    shot={p.packshots[1]}
+                    priority
+                    sizes="(min-width:1024px) 16vw, 40vw"
+                    className="hero-in relative z-0 -mr-[12%] h-[88%]"
+                  />
+                )}
+                <Packshot
+                  shot={p.packshots[0]}
+                  priority
+                  sizes="(min-width:1024px) 18vw, 45vw"
+                  className="hero-in relative z-10 h-full"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>

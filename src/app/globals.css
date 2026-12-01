@@ -121,7 +121,7 @@ html.lenis body {
 @layer components {
   .wrap {
     width: 100%;
-    max-width: 1520px;
+    max-width: 1920px;
     margin-inline: auto;
     padding-inline: var(--gutter);
   }
@@ -277,6 +277,58 @@ html.lenis body {
   to {
     transform: translate3d(-50%, 0, 0);
   }
+}
+
+/* Títulos: faixa laranja que revela cada linha (src/components/TitleReveal.tsx) */
+@media (prefers-reduced-motion: no-preference) {
+  html.js :is(h1, h2):is(.t-display, .t-h1, .t-h2):not([data-no-title-reveal], .tr-active, .tr-done) {
+    clip-path: inset(0 100% 0 0);
+  }
+  /* A faixa substitui a entrada por opacidade/deslocamento nesses títulos */
+  html.js :is(h1, h2):is(.t-display, .t-h1, .t-h2):not([data-no-title-reveal]).hero-in {
+    animation: none;
+    opacity: 1;
+  }
+  /* Bloco [data-reveal] com título: o bloco não esmaece (senão a faixa fica clara);
+     só os outros filhos (rótulo, texto, botões) mantêm a entrada com fade */
+  html.js [data-reveal]:not([data-reveal="clip"]):has(:is(h1, h2):is(.t-display, .t-h1, .t-h2):not([data-no-title-reveal])) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html.js
+    [data-reveal]:not([data-reveal="clip"]):has(:is(h1, h2):is(.t-display, .t-h1, .t-h2):not([data-no-title-reveal]))
+    > :not(:is(h1, h2):is(.t-display, .t-h1, .t-h2), :has(:is(h1, h2):is(.t-display, .t-h1, .t-h2))) {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 1s var(--ease-out-expo),
+      transform 1.1s var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  html.js
+    [data-reveal].is-in:not([data-reveal="clip"]):has(:is(h1, h2):is(.t-display, .t-h1, .t-h2):not([data-no-title-reveal]))
+    > :not(:is(h1, h2):is(.t-display, .t-h1, .t-h2), :has(:is(h1, h2):is(.t-display, .t-h1, .t-h2))) {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tr-active::after {
+  content: none !important;
+}
+.tr-line {
+  position: relative;
+  display: block;
+  width: fit-content;
+}
+.tr-inner {
+  display: block;
+}
+.tr-band {
+  position: absolute;
+  inset: 0;
+  background: var(--color-orange);
+  pointer-events: none;
 }
 
 @keyframes hero-in {

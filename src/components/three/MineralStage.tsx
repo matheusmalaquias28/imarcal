@@ -98,10 +98,10 @@ export function MineralStage({ stages, children }: { stages: Stage[]; children: 
         />
         <div className="wrap relative grid h-full grid-rows-[1fr_auto] lg:grid-cols-12 lg:grid-rows-1 lg:gap-10">
           {/* Texto (desktop): fica fixo ao lado da cena */}
-          <div className="relative z-10 hidden flex-col justify-center pt-[var(--header-h)] lg:col-span-5 lg:flex">{children}</div>
+          <div className="relative z-10 hidden flex-col justify-center pb-24 pt-[var(--header-h)] lg:col-span-6 lg:flex">{children}</div>
 
           {/* Cena */}
-          <div className="relative min-h-0 lg:col-span-7">
+          <div className="relative min-h-0 lg:col-span-6">
             {/* Etapa atual */}
             <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+1rem)] flex items-start justify-between gap-6 lg:top-[calc(var(--header-h)+2rem)]">
               <p className="t-label shrink-0 whitespace-nowrap text-orange tabular-nums" aria-hidden>

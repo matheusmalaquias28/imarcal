@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Media } from "@/components/Media";
+import { Packshot } from "@/components/product/Packshot";
 import { SectionLabel } from "@/components/SectionLabel";
 import { Breadcrumb, Bullet, OtherProducts, ProductContact, productTrail } from "@/components/product/shared";
 import { industriesServed, processadoMeshes, productBySlug } from "@/content/products";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 // Espaços sem foto mostram o placeholder com o nome da aplicação
-const applicationImages: (string | undefined)[] = ["/images/paint-roller.webp", "/images/wall-texture.webp", "/images/plasterer.webp", undefined, undefined];
+const applicationImages: (string | undefined)[] = ["/images/paint-cans.webp", "/images/wall-texture.webp", "/images/plasterer.webp", undefined, undefined];
 
 export default function Page() {
   return (
@@ -34,7 +35,20 @@ export default function Page() {
             </div>
           </div>
         </div>
-        <Media src={p.image} alt={p.imageAlt} slot="Foto: Carbonato Processado" priority sizes="100vw" className="aspect-[16/9] w-full sm:aspect-[21/8]" reveal={false} />
+        <div className="relative">
+          <Media src={p.image} alt={p.imageAlt} slot="Foto: Carbonato Processado" priority sizes="100vw" className="aspect-[16/9] w-full sm:aspect-[21/8]" reveal={false} />
+          {/* Embalagem pousada sobre a faixa de pó */}
+          {p.packshots?.[0] && (
+            <div className="wrap pointer-events-none absolute inset-x-0 bottom-[6%] flex h-[84%] justify-end">
+              <Packshot
+                shot={p.packshots[0]}
+                priority
+                sizes="(min-width:1024px) 18vw, 35vw"
+                className="hero-in h-full lg:mr-[6%]"
+              />
+            </div>
+          )}
+        </div>
       </section>
 
       {/* Três moagens */}
