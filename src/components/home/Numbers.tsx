@@ -1,11 +1,13 @@
 import { CountUp } from "@/components/CountUp";
+import { Grafismo } from "@/components/Grafismo";
 import { Media } from "@/components/Media";
 import { SectionLabel } from "@/components/SectionLabel";
 import { numbers } from "@/content/institutional";
 
 export function Numbers() {
   return (
-    <section id="numeros" className="section-y scroll-mt-20">
+    <section id="numeros" className="section-y relative isolate scroll-mt-20">
+      <Grafismo name="blocos" className="right-0 top-0 -z-10 w-[min(44rem,70vw)] text-green opacity-[0.05]" />
       <div className="wrap">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7" data-reveal>
@@ -26,10 +28,10 @@ export function Numbers() {
                 data-reveal
                 style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}
               >
-                <p className="t-num col-span-12 whitespace-nowrap text-[clamp(3.4rem,8vw,8.2rem)] text-green sm:col-span-7">
+                <p className="t-num col-span-12 whitespace-nowrap text-[clamp(2.89rem,6.8vw,6.97rem)] text-green sm:col-span-7">
                   {it.prefix === "+" && <span className="text-orange">+</span>}
                   {it.prefix.startsWith("Desde") && (
-                    <span className="mr-[0.12em] align-[0.95em] text-[0.22em] font-semibold tracking-[0.02em] text-ink-soft [font-variation-settings:'wdth'_110]">
+                    <span className="mr-[0.12em] align-[0.95em] text-[0.22em] font-semibold tracking-[0.02em] text-ink-soft">
                       Desde
                     </span>
                   )}
@@ -45,7 +47,9 @@ export function Numbers() {
             ))}
           </ul>
           <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28">
+            <div className="relative isolate lg:sticky lg:top-28">
+              {/* Grafismo da marca saindo por trás da foto */}
+              <Grafismo name="chevrons" className="-bottom-6 -right-4 -z-10 w-[70%] text-green opacity-25 sm:-bottom-10 sm:-right-10" />
               <Media
                 src="/images/real-loading.webp"
                 alt="Colaboradores da IMARCAL com EPI carregando sacos de carbonato de cálcio"

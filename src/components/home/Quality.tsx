@@ -1,3 +1,4 @@
+import { Grafismo } from "@/components/Grafismo";
 import { Media } from "@/components/Media";
 import { SectionLabel } from "@/components/SectionLabel";
 import { quality } from "@/content/institutional";
@@ -17,7 +18,7 @@ export function IsoBadge({ className = "" }: { className?: string }) {
             9001
           </text>
         </svg>
-        <p className="t-h2 !text-[clamp(1.6rem,2.56vw,2.4rem)]" translate="no">
+        <p className="t-h2 !text-[clamp(1.36rem,2.18vw,2.04rem)]" translate="no">
           {quality.seal.title}
         </p>
       </div>
@@ -30,7 +31,8 @@ export function Quality() {
   return (
     <section className="section-y overflow-hidden">
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="relative lg:col-span-6">
+        <div className="relative isolate lg:col-span-6">
+          <Grafismo name="blocos" className="-left-4 -top-6 -z-10 w-[62%] text-orange opacity-30 sm:-left-10 sm:-top-10" />
           <Media
             src="/images/real-lab.webp"
             alt="Analista do laboratório da IMARCAL realizando titulação"

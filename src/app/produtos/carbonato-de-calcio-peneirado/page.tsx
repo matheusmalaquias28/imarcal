@@ -137,7 +137,7 @@ export default function Page() {
           </div>
           <div className="bg-calcite-2 p-8 sm:p-10 lg:col-span-5 lg:col-start-8">
             <p className="t-label text-green">Indústrias atendidas</p>
-            <p className="t-h2 mt-6 !text-[clamp(1.44rem,2.24vw,2.24rem)] first-letter:uppercase">{industriesServed[p.slug]}</p>
+            <p className="t-h2 mt-6 !text-[clamp(1.22rem,1.9vw,1.9rem)] first-letter:uppercase">{industriesServed[p.slug]}</p>
           </div>
         </div>
       </section>

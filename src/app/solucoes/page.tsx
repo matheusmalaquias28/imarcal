@@ -132,7 +132,7 @@ export default function SolucoesPage() {
               <p className="t-label text-orange">
                 {tintas.index} / {String(markets.length).padStart(2, "0")}
               </p>
-              <h2 className="t-display mt-5 !text-[clamp(2.24rem,5.12vw,5.28rem)]">{tintas.name}</h2>
+              <h2 className="t-display mt-5 !text-[clamp(1.9rem,4.35vw,4.49rem)]">{tintas.name}</h2>
             </div>
             <p className="t-lead text-ink-soft lg:col-span-5">{tintas.text}</p>
           </div>
@@ -163,7 +163,7 @@ export default function SolucoesPage() {
               <p className="t-label mt-7 text-orange">
                 {m.index} / {String(markets.length).padStart(2, "0")}
               </p>
-              <h2 className="t-h2 mt-4 !text-[clamp(1.6rem,2.4vw,2.4rem)]">{m.name}</h2>
+              <h2 className="t-h2 mt-4 !text-[clamp(1.36rem,2.04vw,2.04rem)]">{m.name}</h2>
               <p className="t-body mt-5 text-ink-soft">{m.text}</p>
               <ProductLinks m={m} />
             </article>

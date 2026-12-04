@@ -220,6 +220,43 @@ export const marketIcons: Record<string, (props: P) => React.JSX.Element> = {
   ),
 };
 
+/* Ícones dos números da página Sobre (mesma ordem de numbers.items) */
+export const statIcons: ((props: P) => React.JSX.Element)[] = [
+  // Capacidade produtiva: monte de minério com escala de peso
+  (p) => (
+    <LineIcon {...p}>
+      <path d="M3 20h18" />
+      <path d="M5 20l4.5-7 2.5 3 3-5L19 20" />
+      <path d="M12 4v3M10.5 5.5h3" />
+    </LineIcon>
+  ),
+  // Área: planta com cotas
+  (p) => (
+    <LineIcon {...p}>
+      <rect x="5" y="5" width="14" height="14" />
+      <path d="M5 12h7v7" />
+      <path d="M3 3l2 2M21 21l-2-2" />
+    </LineIcon>
+  ),
+  // Equipe: duas pessoas
+  (p) => (
+    <LineIcon {...p}>
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
+      <circle cx="16.5" cy="9.5" r="2.5" />
+      <path d="M16 14.6a4.5 4.5 0 0 1 4.5 4.4" />
+    </LineIcon>
+  ),
+  // Desde: calendário
+  (p) => (
+    <LineIcon {...p}>
+      <rect x="4" y="5.5" width="16" height="14.5" rx="1" />
+      <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
+      <path d="M9 14.5h.01M12 14.5h.01M15 14.5h.01" strokeWidth={2} />
+    </LineIcon>
+  ),
+];
+
 export const socialIcons = {
   Instagram,
   LinkedIn,

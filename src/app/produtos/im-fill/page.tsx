@@ -26,7 +26,7 @@ export default function Page() {
           <div className="mt-[18vh] grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <p className="t-label hero-in text-orange">{p.index} · Agronegócio</p>
-              <h1 className="hero-in t-num mt-5 text-[clamp(4rem,12vw,12rem)] !leading-[0.82]" translate="no" style={{ ["--d" as string]: "100ms" }}>
+              <h1 className="hero-in t-num mt-5 text-[clamp(3.4rem,10.2vw,10.2rem)] !leading-[0.82]" translate="no" style={{ ["--d" as string]: "100ms" }}>
                 IM-Fill
               </h1>
             </div>
@@ -72,8 +72,8 @@ export default function Page() {
           <ol className="mt-12 grid gap-px overflow-hidden bg-mint/20 md:grid-cols-3">
             {p.differentials.map((d, i) => (
               <li key={d} className="flex min-h-72 flex-col justify-between bg-green p-7 lg:min-h-96 lg:p-10" data-reveal style={{ ["--reveal-delay" as string]: `${i * 120}ms` }}>
-                <span className="t-num text-[clamp(4rem,7vw,7rem)] text-mint/30">{String(i + 1).padStart(2, "0")}</span>
-                <span className="t-h2 !text-[clamp(1.44rem,2.24vw,2.32rem)]">{d}</span>
+                <span className="t-num text-[clamp(3.4rem,5.95vw,5.95rem)] text-mint/30">{String(i + 1).padStart(2, "0")}</span>
+                <span className="t-h2 !text-[clamp(1.22rem,1.9vw,1.97rem)]">{d}</span>
               </li>
             ))}
           </ol>

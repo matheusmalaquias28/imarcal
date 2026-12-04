@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Grafismo } from "./Grafismo";
 import { address, contacts, coverage, hours, site, socials, whatsappLink } from "@/content/site";
 import { productHref, products } from "@/content/products";
 import { ArrowUpRight, socialIcons, WhatsApp } from "./Icons";
@@ -12,7 +13,7 @@ function IsoSeal() {
       <svg viewBox="0 0 64 64" className="size-14 shrink-0 text-mint" aria-hidden>
         <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" strokeWidth="1.2" />
         <circle cx="32" cy="32" r="24.5" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="1.5 2.5" />
-        <text x="32" y="30" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" style={{ fontVariationSettings: "'wdth' 118" }}>
+        <text x="32" y="30" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">
           ISO
         </text>
         <text x="32" y="43" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#F26E36">
@@ -32,7 +33,8 @@ function IsoSeal() {
 export function Footer() {
   const groups = [contacts.industria, contacts.agro];
   return (
-    <footer className="relative overflow-hidden bg-forest-deep text-calcite">
+    <footer className="relative isolate overflow-hidden bg-forest-deep text-calcite">
+      <Grafismo name="chevrons" className="-bottom-[6%] -right-[10%] -z-10 w-[min(44rem,85vw)] text-mint opacity-[0.1]" />
       <div className="wrap pt-[clamp(4.5rem,9vw,8rem)]">
         {/* Topo */}
         <div className="grid gap-10 border-b border-mint/15 pb-14 lg:grid-cols-12">

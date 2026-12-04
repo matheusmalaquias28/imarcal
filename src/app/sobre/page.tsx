@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { GranuloCurve } from "@/components/home/GranuloCurve";
 import { Timeline } from "@/components/home/History";
 import { IsoBadge } from "@/components/home/Quality";
-import { ArrowUpRight } from "@/components/Icons";
+import { ArrowUpRight, statIcons } from "@/components/Icons";
 import { Media } from "@/components/Media";
 import { SectionLabel } from "@/components/SectionLabel";
 import { Breadcrumb } from "@/components/product/shared";
@@ -75,10 +75,13 @@ export default function SobrePage() {
       {/* Números */}
       <section className="bg-forest text-calcite">
         <div className="wrap">
-        <ul className="grid gap-px bg-mint/15 sm:grid-cols-2 lg:grid-cols-4">
-          {numbers.items.map((it) => (
-            <li key={it.label} className="bg-forest px-2 py-12 sm:px-8">
-              <p className="t-num text-[clamp(3rem,5vw,5.2rem)] text-calcite">
+        <ul className="grid gap-px bg-mint/15 lg:grid-cols-2">
+          {numbers.items.map((it, i) => {
+            const Icon = statIcons[i];
+            return (
+            <li key={it.label} className="flex items-center justify-between gap-5 bg-forest px-2 py-12 sm:gap-6 sm:px-8">
+              <div className="min-w-0">
+              <p className="t-num text-[clamp(2.55rem,4.25vw,4.42rem)] text-calcite">
                 {it.prefix === "+" && <span className="text-orange">+</span>}
                 {it.prefix.startsWith("Desde") && <span className="mr-2 align-[0.9em] text-[0.26em] tracking-normal text-mint/70">Desde</span>}
                 <CountUp value={it.value} grouping={it.value === 10000} />
@@ -87,8 +90,11 @@ export default function SobrePage() {
               </p>
               {it.unit && it.unit !== "m²" && <p className="t-h4 mt-4">{it.unit}</p>}
               <p className={`text-[0.92rem] text-mint/75 ${it.unit && it.unit !== "m²" ? "mt-1" : "mt-4"}`}>{it.label}</p>
+              </div>
+              {Icon && <Icon className="size-12 shrink-0 text-orange sm:size-16" />}
             </li>
-          ))}
+            );
+          })}
         </ul>
         </div>
       </section>
@@ -166,7 +172,7 @@ export default function SobrePage() {
           <div className="grid gap-10 border border-green/15 bg-calcite-2/50 p-8 sm:p-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <p className="t-label text-orange">Documento</p>
-              <h2 className="t-h2 mt-5 !text-[clamp(1.6rem,2.4vw,2.4rem)]">{qualityPolicy.title}</h2>
+              <h2 className="t-h2 mt-5 !text-[clamp(1.36rem,2.04vw,2.04rem)]">{qualityPolicy.title}</h2>
               <p className="t-body mt-6 text-ink-soft">{qualityPolicy.intro}</p>
             </div>
             <div className="t-body space-y-5 text-ink lg:col-span-7 lg:col-start-6">

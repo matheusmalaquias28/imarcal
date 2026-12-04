@@ -4,6 +4,8 @@ import { typo } from "@/lib/typo";
 export const hero = typo({
   headline: "Matéria-prima que movimenta diferentes indústrias.",
   text: "Da agricultura à indústria de transformação, a IMARCAL desenvolve e fornece soluções minerais com qualidade, tecnologia e capacidade produtiva para atender diferentes demandas do mercado.",
+  // Versão curta exibida na hero (cabe em 3 linhas)
+  short: "Da agricultura à indústria de transformação, a IMARCAL fornece soluções minerais com qualidade, tecnologia e capacidade produtiva.",
   primary: "Conheça nossos produtos",
   secondary: "Fale com nosso comercial",
 });
@@ -35,6 +37,9 @@ export const structure = typo({
     "Tecnologia para controle da distribuição granulométrica.",
   ],
   button: "Conheça nossa estrutura",
+  // Versão enxuta para a home
+  summary: "Jazida própria, beneficiamento e laboratório integrados, com controle e rastreabilidade da matéria-prima.",
+  summaryHighlights: ["Jazida própria.", "Produção e laboratório 24 horas.", "Análises químicas e granulométricas."],
 });
 
 export const quality = typo({

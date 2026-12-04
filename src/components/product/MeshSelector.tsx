@@ -24,7 +24,7 @@ export function MeshSelector({ meshes }: { meshes: string[] }) {
               aria-checked={k === i}
               onClick={() => setI(k)}
               onMouseEnter={() => setI(k)}
-              className={`h-12 min-w-16 rounded-[3px] border px-4 text-[1rem] font-semibold tabular-nums transition-colors duration-300 [font-variation-settings:'wdth'_112] ${
+              className={`h-12 min-w-16 rounded-[3px] border px-4 text-[1rem] font-semibold tabular-nums transition-colors duration-300 ${
                 k === i ? "border-orange bg-orange text-forest-deep" : "border-mint/25 text-calcite hover:border-calcite"
               }`}
             >
@@ -32,7 +32,7 @@ export function MeshSelector({ meshes }: { meshes: string[] }) {
             </button>
           ))}
         </div>
-        <p className="t-num mt-10 text-[clamp(6rem,16vw,15rem)] text-calcite" aria-live="polite" translate="no">
+        <p className="t-num mt-10 text-[clamp(5.1rem,13.6vw,12.75rem)] text-calcite" aria-live="polite" translate="no">
           {meshes[i]}
         </p>
       </div>

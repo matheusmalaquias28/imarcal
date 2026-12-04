@@ -74,6 +74,8 @@ function fix(el: Element) {
   const onLast = ws.filter((w) => Math.abs(w.top - lastTop) < 4);
   if (onLast.length !== 1) return;
   const last = onLast[0];
+  // já unida numa passada anterior (ex.: o TitleReveal recria os nós com o espaço fixo): não junta de novo
+  if (last.node.data.slice(last.start, last.end).includes(NBSP)) return;
   const prev = ws[ws.indexOf(last) - 1];
   // só quando a palavra anterior está no mesmo nó de texto, separada por um espaço comum
   if (!prev || prev.node !== last.node) return;
@@ -87,11 +89,19 @@ function fix(el: Element) {
   }
   if (!original.has(node)) original.set(node, node.data);
   const before = node.data;
+  const box = el as HTMLElement;
+  const widthBefore = box.getBoundingClientRect().width;
+  const pageBefore = document.documentElement.scrollWidth;
   node.data = before.slice(0, prev.end) + NBSP + before.slice(last.start);
   touched.add(node);
-  // se a junção estourar a largura (palavras longas em título grande), desfaz
-  const box = el as HTMLElement;
-  if (box.scrollWidth > box.clientWidth + 1) {
+  // se a junção estourar a largura (palavras longas em título grande), desfaz.
+  // Dentro de grid/flex o bloco cresce junto em vez de transbordar, então também
+  // conferimos se ele ficou mais largo ou se a página passou a rolar para o lado.
+  if (
+    box.scrollWidth > box.clientWidth + 1 ||
+    box.getBoundingClientRect().width > widthBefore + 1 ||
+    document.documentElement.scrollWidth > pageBefore
+  ) {
     node.data = before;
   }
 }

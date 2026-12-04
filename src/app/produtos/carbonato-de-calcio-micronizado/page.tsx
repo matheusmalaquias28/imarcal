@@ -48,7 +48,7 @@ export default function Page() {
             <SectionLabel>Descrição</SectionLabel>
           </div>
           <div className="space-y-7 lg:col-span-8">
-            <p className="t-h2 !text-[clamp(1.44rem,2.4vw,2.4rem)]" data-reveal>
+            <p className="t-h2 !text-[clamp(1.22rem,2.04vw,2.04rem)]" data-reveal>
               {p.description[0]}
             </p>
             <div className="grid gap-7 md:grid-cols-2">
@@ -77,7 +77,7 @@ export default function Page() {
                   className="group grid grid-cols-[3rem_1fr_auto] items-center gap-4 py-6 transition-colors hover:text-orange sm:py-8"
                 >
                   <span className="t-label text-mint/50">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="t-h1 !text-[clamp(1.76rem,4.32vw,4.32rem)] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-3">
+                  <span className="t-h1 !text-[clamp(1.5rem,3.67vw,3.67rem)] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-3">
                     {l}
                   </span>
                   <span className="grid size-12 place-items-center rounded-full border border-mint/25 transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-forest-deep">
@@ -99,7 +99,7 @@ export default function Page() {
               {p.applications.map((a, i) => (
                 <li
                   key={a}
-                  className="rounded-full border border-green/25 px-6 py-3 text-[clamp(1.2rem,1.9vw,1.8rem)] font-semibold tracking-[-0.015em] text-green [font-variation-settings:'wdth'_110]"
+                  className="rounded-full border border-green/25 px-6 py-3 text-[clamp(1.02rem,1.61vw,1.53rem)] font-semibold tracking-[-0.015em] text-green"
                   data-reveal
                   style={{ ["--reveal-delay" as string]: `${i * 70}ms` }}
                 >
@@ -128,7 +128,7 @@ export default function Page() {
             {p.differentials.map((d, i) => (
               <li key={d} className="flex min-h-52 flex-col justify-between gap-6 bg-calcite p-5" data-reveal style={{ ["--reveal-delay" as string]: `${i * 80}ms` }}>
                 <Bullet />
-                <span className="text-[1.02rem] font-semibold leading-snug tracking-[-0.01em] [font-variation-settings:'wdth'_104]">{d}</span>
+                <span className="text-[1.02rem] font-semibold leading-snug tracking-[-0.01em]">{d}</span>
               </li>
             ))}
           </ul>

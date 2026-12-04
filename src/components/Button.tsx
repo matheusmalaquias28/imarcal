@@ -5,7 +5,7 @@ import { ArrowUpRight } from "./Icons";
 type Variant = "solid" | "light" | "ghost" | "ghost-light" | "orange";
 
 const base =
-  "group/btn inline-flex min-h-14 items-center justify-between gap-6 rounded-[3px] pl-6 pr-4 text-[0.95rem] font-semibold tracking-[-0.005em] transition-[background-color,color,border-color] duration-300 ease-out [font-variation-settings:'wdth'_108]";
+  "group/btn inline-flex min-h-14 items-center justify-between gap-6 rounded-[3px] pl-6 pr-4 text-[0.95rem] font-semibold tracking-[-0.005em] transition-[background-color,color,border-color] duration-300 ease-out";
 
 const variants: Record<Variant, string> = {
   solid: "bg-green text-calcite hover:bg-forest",

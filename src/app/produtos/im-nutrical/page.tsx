@@ -39,7 +39,7 @@ export default function Page() {
             {nutricalAnimals.map((a, i) => (
               <li key={a.name} data-reveal style={{ ["--reveal-delay" as string]: `${i * 120}ms` }}>
                 <Media src={a.image} alt={a.alt} slot={`Foto: ${a.name}`} sizes="(min-width:640px) 33vw, 100vw" className="aspect-[3/4] w-full" reveal={false} />
-                <p className="t-h2 mt-5 !text-[clamp(1.52rem,2.4vw,2.4rem)]">{a.name}</p>
+                <p className="t-h2 mt-5 !text-[clamp(1.29rem,2.04vw,2.04rem)]">{a.name}</p>
               </li>
             ))}
           </ul>
@@ -49,7 +49,7 @@ export default function Page() {
       {/* Descrição */}
       <section className="section-y">
         <div className="wrap grid gap-10 lg:grid-cols-12">
-          <p className="t-h2 !text-[clamp(1.44rem,2.56vw,2.56rem)] lg:col-span-7" data-reveal>
+          <p className="t-h2 !text-[clamp(1.22rem,2.18vw,2.18rem)] lg:col-span-7" data-reveal>
             {p.description[0]}
           </p>
           <div className="lg:col-span-4 lg:col-start-9 lg:self-end" data-reveal style={{ ["--reveal-delay" as string]: "120ms" }}>
@@ -73,7 +73,7 @@ export default function Page() {
                 {col.items.map((it) => (
                   <li key={it} className="flex gap-4">
                     <Bullet />
-                    <span className="t-h3 !text-[clamp(1.04rem,1.44vw,1.4rem)]">{it}</span>
+                    <span className="t-h3 !text-[clamp(0.88rem,1.22vw,1.19rem)]">{it}</span>
                   </li>
                 ))}
               </ul>

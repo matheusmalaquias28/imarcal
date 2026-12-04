@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/Button";
+import { Grafismo } from "@/components/Grafismo";
 import { Media } from "@/components/Media";
 import { SectionLabel } from "@/components/SectionLabel";
 import { history } from "@/content/institutional";
@@ -37,7 +38,8 @@ export function History() {
           </div>
         </div>
 
-        <div className="relative mt-[clamp(3rem,6vw,5rem)]">
+        <div className="relative isolate mt-[clamp(3rem,6vw,5rem)]">
+          <Grafismo name="chevrons" className="-bottom-8 -left-4 -z-10 w-[min(30rem,45%)] text-green opacity-20 sm:-bottom-12 sm:-left-10" />
           <Media
             src="/images/real-unit-aerial.webp"
             alt="Vista aérea da unidade IMARCAL em Vargem Alta, cercada por montanhas e mata atlântica"

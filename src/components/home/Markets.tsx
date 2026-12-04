@@ -14,7 +14,9 @@ function MarketIcon({ id, open }: { id: string; open: boolean }) {
   return (
     <span
       className={`grid size-11 shrink-0 place-items-center border transition-colors duration-300 sm:size-14 ${
-        open ? "border-green/40 bg-calcite-2 text-green" : "border-green/15 text-ink group-hover:text-green"
+        open
+          ? "border-green bg-green text-orange"
+          : "border-green/15 text-ink group-hover:border-green group-hover:bg-green group-hover:text-orange"
       }`}
     >
       <Icon className="size-6 sm:size-7" />
@@ -24,18 +26,23 @@ function MarketIcon({ id, open }: { id: string; open: boolean }) {
 
 /** Lista de mercados com imagem fixa que acompanha o item ativo. */
 export function MarketsExplorer({ markets }: { markets: Market[] }) {
+  // imagem em destaque (acompanha hover/clique) e item expandido (todos começam colapsados)
   const [active, setActive] = useState(0);
+  const [expanded, setExpanded] = useState<number | null>(null);
 
   return (
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
       <ul className="border-t border-green/15 lg:col-span-6">
         {markets.map((m, i) => {
-          const open = i === active;
+          const open = i === expanded;
           return (
             <li key={m.id} className="border-b border-green/15" onMouseEnter={() => setActive(i)}>
               <button
                 type="button"
-                onClick={() => setActive(i)}
+                onClick={() => {
+                  setActive(i);
+                  setExpanded(open ? null : i);
+                }}
                 aria-expanded={open}
                 aria-controls={`mercado-${m.id}`}
                 className="group flex w-full items-center gap-4 py-4 text-left sm:gap-5 sm:py-6"

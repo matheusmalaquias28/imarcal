@@ -50,7 +50,7 @@ export default function ProdutosPage() {
       </section>
 
       {groups.map((g, gi) => (
-        <section key={g.label} className={gi === 1 ? "bg-calcite-2/60" : ""}>
+        <section key={g.label} id={gi === 0 ? "agronegocio" : "industria"} className={`scroll-mt-16 ${gi === 1 ? "bg-calcite-2/60" : ""}`}>
           <div className="wrap py-[var(--section-y)]">
             <SectionLabel index={`0${gi + 1}`}>{g.label}</SectionLabel>
             <div className="mt-12 space-y-[clamp(4rem,8vw,7rem)]">
@@ -96,7 +96,7 @@ export default function ProdutosPage() {
                     </Link>
                     <div className={`lg:col-span-5 ${flip ? "lg:order-1 lg:col-start-1 lg:pr-6" : "lg:pl-6"}`} data-reveal>
                       <p className="t-label text-orange">{p.index}</p>
-                      <h2 className="t-h2 mt-5 !text-[clamp(1.6rem,2.88vw,2.88rem)]" translate="no">
+                      <h2 className="t-h2 mt-5 !text-[clamp(1.36rem,2.45vw,2.45rem)]" translate="no">
                         {p.name}
                       </h2>
                       <p className="t-lead mt-6 text-ink-soft">{p.summary}</p>

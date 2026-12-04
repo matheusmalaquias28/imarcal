@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { NoWidows } from "@/components/NoWidows";
@@ -10,10 +10,9 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { address, contacts, site, socials } from "@/content/site";
 import "./globals.css";
 
-const archivo = Archivo({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -66,7 +65,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${archivo.variable} antialiased`} suppressHydrationWarning>
+    <html lang="pt-BR" className={`${montserrat.variable} antialiased`} suppressHydrationWarning>
       <head>
         {/* Pré-loader só na primeira visita da sessão e sem movimento reduzido */}
         <script

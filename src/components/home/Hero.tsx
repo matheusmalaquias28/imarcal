@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/Button";
 import { ArrowDown } from "@/components/Icons";
+import { HeroProducts } from "@/components/home/HeroProducts";
 import { hero } from "@/content/institutional";
 
 /**
@@ -37,14 +38,22 @@ export function Hero() {
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,oklch(0.215_0.04_173/0.5)_0%,oklch(0.215_0.04_173/0.15)_55%,transparent_80%)]" />
 
       <div className="wrap pb-8 sm:pb-10">
-        {/* O ponto laranja vem do CSS para o tradutor não separá-lo da palavra */}
-        <h1 className="t-display hero-in max-w-[19ch] after:text-orange after:content-['.']" style={{ ["--d" as string]: "150ms" }}>
-          {words}
-        </h1>
+        <div className="grid items-end gap-10 lg:grid-cols-12">
+          {/* O ponto laranja vem do CSS para o tradutor não separá-lo da palavra. Desktop: 3 linhas */}
+          <h1
+            className="t-h1 hero-in max-w-[16ch] after:text-orange after:content-['.'] lg:col-span-6 lg:max-w-[20ch]"
+            style={{ ["--d" as string]: "150ms" }}
+          >
+            {words}
+          </h1>
+          <div className="lg:col-span-6">
+            <HeroProducts />
+          </div>
+        </div>
 
         <div className="mt-10 grid gap-8 border-t border-calcite/20 pt-8 lg:grid-cols-12 lg:items-end">
           <p className="t-lead hero-in max-w-[46ch] text-calcite/85 lg:col-span-6" style={{ ["--d" as string]: "380ms" }}>
-            {hero.text}
+            {hero.short}
           </p>
           <div
             className="hero-in flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:justify-end"
